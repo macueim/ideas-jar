@@ -1,5 +1,4 @@
-
--- Create ideas table
+-- Create ideas table with voice support fields
 CREATE TABLE ideas (
                        id SERIAL PRIMARY KEY,
                        content TEXT NOT NULL,
@@ -7,8 +6,16 @@ CREATE TABLE ideas (
                        priority priority_enum DEFAULT 'medium',
                        improved_text TEXT NULL,
                        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-                       updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                       updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+
+    -- New fields for voice input functionality
+                       voice_data BYTEA NULL,        -- For storing raw voice data if needed
+                       voice_duration INTEGER NULL,  -- Duration of voice recording in seconds
+                       transcription_source VARCHAR(50) NULL -- Source of transcription (e.g., 'google', 'whisper', 'manual')
 );
+
+-- Add the index for efficient voice filtering
+CREATE INDEX idx_ideas_is_voice ON ideas(is_voice);
 
 -- Add indexes to optimize filtering and queries
 CREATE INDEX idx_ideas_created_at ON ideas(created_at);

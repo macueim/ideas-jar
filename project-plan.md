@@ -53,4 +53,24 @@ Organize your response into clearly labeled headings with bullet points or numbe
 **Output Format Constraints:**  
 - Use headings and numbered or bulleted lists.  
 - Keep each section to 3–5 sentences.  
-- Provide implementation-level, action‑oriented details.  
+- Provide implementation-level, action‑oriented details. 
+
+
+
+### Change Prompts:
+
+Tasks:
+1.	Get the user’s inputs in either format (text or voice/speech)
+2.	Convert the voice into text in real-time 
+3.	Display the converted speech as text in text area field
+4.	Stored the user’s input in the defined database as text but marked as a voice input.
+
+Needed:
+1.	Modify the main.py file to business logic code to handle both text and voice input
+2.	Allow performing CRUD operations and others already defined features on the existing main.py file.
+3.	Generate a sql statement to allow creating the required tables and the database.
+4.	Modify the test-endpoints.py file to add ways of testing voice input too and the new defined feature.
+
+Prompt to modify the index.html file to reflect the new changes on main.py and the database schema.
+Can you modify the index.html #file:index.html file to support the recent generated main.py file #file:main.py
+
